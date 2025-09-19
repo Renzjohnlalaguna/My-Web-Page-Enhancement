@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sunnydale School</title>
+  <style>
+    /* Reset some default styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #ffffff);
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 900px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(30, 144, 255, 0.2);
+      padding: 30px 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #1E90FF;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 3px rgba(30, 144, 255, 0.5);
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      border-bottom: 3px solid transparent;
+      padding-bottom: 8px;
+      transition: border-color 0.3s ease;
+    }
+
+    h2.mission {
+      color: #32CD32;
+      border-color: #32CD32;
+    }
+
+    h2#upcoming-events {
+      color: #FF6347; /* tomato */
+      background-color: #FFF5E1;
+      border-radius: 8px 8px 0 0;
+      padding-left: 15px;
+      border-color: #FF6347;
+    }
+
+    h2.contact {
+      color: #20B2AA;
+      border-color: #20B2AA;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    /* Upcoming events list */
+    ul {
+      list-style: none;
+      margin-bottom: 40px;
+      border: 1px solid #FF6347;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(255, 99, 71, 0.15);
+    }
+
+    ul li {
+      padding: 15px 20px;
+      border-bottom: 1px solid #ffb3a2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      cursor: default;
+      transition: background-color 0.3s ease;
+      position: relative;
+    }
+
+    ul li:last-child {
+      border-bottom: none;
+    }
+
+    ul li[data-event-type="outdoor"] {
+      background-color: #AFEEEE;
+      border-left: 6px solid #20B2AA;
+    }
+
+    ul li[data-event-type="indoor"] {
+      background-color: #f0f8ff;
+      border-left: 6px solid #1E90FF;
+    }
+
+    ul li:hover {
+      background-color: #ffe6e1;
+    }
+
+    ul li span.date {
+      font-weight: 700;
+      color: #d32f2f;
+      font-size: 1.1rem;
+      min-width: 90px;
+      text-align: right;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    /* Contact section */
+    .section {
+      background-color: #f0f9f9;
+      padding: 20px 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(32, 178, 170, 0.2);
+    }
+
+    .section p {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    a {
+      color: #20B2AA;
+      text-decoration: none;
+      font-weight: 600;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    a:hover,
+    a:focus {
+      color: #117a75;
+      text-decoration: underline;
+    }
+
+    /* Tooltip styling for title attribute */
+    [title] {
+      position: relative;
+      cursor: help;
+    }
+
+    [title]:hover::after {
+      content: attr(title);
+      position: absolute;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #333;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      ul li {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      ul li span.date {
+        margin-top: 6px;
+        text-align: left;
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sunnydale School</h1>
+
+    <h2 class="mission">Mission Statement</h2>
+    <p>
+      Our mission is to inspire and empower students to reach their full potential through quality education and community engagement.
+    </p>
+
+    <h2 id="upcoming-events">Upcoming Events</h2>
+    <ul>
+      <li data-event-type="indoor" title="Event Type: Indoor">
+        Science Fair <span class="date">June 10</span>
+      </li>
+      <li data-event-type="outdoor" title="Event Type: Outdoor">
+        Art Exhibition <span class="date">June 15</span>
+      </li>
+      <li data-event-type="outdoor" title="Event Type: Outdoor">
+        Sports Day <span class="date">June 20</span>
+      </li>
+    </ul>
+
+    <h2 class="contact">Contact Us</h2>
+    <div class="section">
+      <p>Email: <a href="mailto:info@sunnydaleschool.com" title="Click to email">info@sunnydaleschool.com</a></p>
+      <p>Phone: <a href="tel:+1234567890" title="Click to call">+1 (234) 567-890</a></p>
+    </div>
+  </div>
+</body>
+</html>
